@@ -87,7 +87,8 @@ function wege(wo){return {ionos:/IONOS/.test(wo),stackit:/STACKIT/.test(wo),loka
 function start(){
   app.appendChild(el("h1",null,"Welcher Text passt?"));
   var k=el("div","karte");
-  k.appendChild(el("p",null,"Mehrere Sprachmodelle haben zu einem erfundenen Fall dieselben Abschnitte eines Berichts an den Gutachter geschrieben. Sie sehen die Texte ohne Modellnamen."));
+  var an=el("p",null,"Sehr geehrte Siri,");an.style.fontWeight="600";k.appendChild(an);
+  k.appendChild(el("p",null,"mehrere Sprachmodelle haben zu einem erfundenen Fall dieselben Abschnitte eines Berichts an den Gutachter geschrieben. Sie sehen die Texte ohne Modellnamen."));
   k.appendChild(el("p",null,"Bitte je Abschnitt: erst den besten Text wählen, dann bei den übrigen angeben, ob er gut genug wäre oder nicht passt. Danach decken Sie auf, welches Modell was geschrieben hat."));
   k.appendChild(el("p","leise klein","Es sind "+D.abschnitte.length+" Abschnitte. Ihre Angaben bleiben auf diesem Gerät gespeichert, Sie können jederzeit unterbrechen."));
   app.appendChild(k);
@@ -188,7 +189,7 @@ function auswertung(){
   D.abschnitte.forEach(function(A){txt+=A.titel+":\n";A.texte.forEach(function(T,i){var w=wert(A.id,i)||"nicht";txt+="  "+(w==="beste"?"BESTE":w==="frage"?"gut genug":"passt nicht")+" · "+T.modell+"\n";});if(Z.notiz[A.id])txt+="  Anmerkung: "+Z.notiz[A.id]+"\n";txt+="\n";});
   txt+=zeilen.join("\n");
   var s=el("div","karte");s.appendChild(el("h2",null,"Ergebnis an Fritz schicken"));
-  s.appendChild(el("p",null,"Fertig, vielen Dank. Bitte schicken Sie die Auswertung jetzt ab, sonst erfährt Fritz das Ergebnis nicht."));
+  s.appendChild(el("p",null,"Sehr geehrte Siri, vielen Dank. Bitte schicken Sie die Auswertung jetzt ab, sonst erfährt Fritz das Ergebnis nicht."));
   var ta=el("textarea");ta.value=txt;ta.readOnly=true;ta.style.minHeight="170px";ta.style.fontSize="15px";
   var b=el("button","knopf","Ergebnis kopieren"),info=el("p","klein leise","Danach in eine Nachricht an Fritz einfügen.");
   b.onclick=function(){
